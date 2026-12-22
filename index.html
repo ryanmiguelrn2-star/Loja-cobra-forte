@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Equipe Comfort | Premium Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505; --surface: #121212; --primary: #e2e8f0; --primary-hover: #cbd5e1;
+            --primary-glow: rgba(226, 232, 240, 0.2); --accent: #10b981; --danger: #ef4444;
+            --text: #ffffff; --muted: #94a3b8; --border: rgba(255, 255, 255, 0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); overflow-x: hidden; background-image: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.05) 0%, transparent 50%); background-repeat: no-repeat; background-attachment: fixed; }
+        a { text-decoration: none; color: inherit; }
+        button { cursor: pointer; border: none; outline: none; background: transparent; font-family: inherit; }
+        header { position: sticky; top: 0; z-index: 40; background: rgba(5,5,5,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 0 15px; height: 70px; display: flex; justify-content: space-between; align-items: center; }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .menu-btn { color: var(--text); display: flex; align-items: center; justify-content: center; }
+        .logo-area { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; letter-spacing: -0.5px; cursor: pointer; user-select: none; }
+        .logo-icon { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg,#fff,#94a3b8); display: flex; justify-content: center; align-items: center; color: #000; box-shadow: 0 0 15px var(--primary-glow); font-weight: 900; }
+        .header-right { display: flex; gap: 12px; align-items: center; }
+        .icon-btn { color: var(--text); background: var(--surface); border: 1px solid var(--border); width: 40px; height: 40px; border-radius: 50%; display: flex; justify-content: center; align-items: center; position: relative; }
+        .cart-badge { position: absolute; top: -2px; right: -2px; background: var(--primary); color: #000; font-size: 10px; font-weight: 800; width: 18px; height: 18px; border-radius: 50%; display: none; justify-content: center; align-items: center; border: 2px solid var(--bg); }
+        .menu-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); z-index: 50; opacity: 0; pointer-events: none; transition: 0.3s; }
+        .menu-overlay.active { opacity: 1; pointer-events: all; }
+        .side-menu { position: fixed; top: 0; left: -300px; width: 280px; height: 100vh; background: var(--surface); z-index: 51; transition: 0.3s cubic-bezier(0.2,1,0.3,1); display: flex; flex-direction: column; border-right: 1px solid var(--border); }
+        .side-menu.active { left: 0; }
+        .menu-header { padding: 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; }
+        .menu-links { padding: 20px 10px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+        .menu-link { padding: 15px; border-radius: 10px; font-weight: 600; color: var(--muted); transition: 0.2s; display: flex; align-items: center; gap: 10px; }
+        .menu-link:hover, .menu-link.active { background: rgba(255,255,255,0.05); color: var(--text); }
+        .hero { padding: 40px 20px; text-align: center; max-width: 800px; margin: 0 auto; }
+        .hero-tags { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tag { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; color: var(--text); }
+        .tag.silver { border-color: rgba(255,255,255,0.3); color: #fff; background: rgba(255,255,255,0.05); }
+        .tag.green { border-color: rgba(16,185,129,0.3); color: #34d399; background: rgba(16,185,129,0.1); }
+        .hero h1 { font-size: clamp(28px,7vw,48px); line-height: 1.2; margin-bottom: 15px; font-weight: 800; letter-spacing: -1px; }
+        .hero h1 span { background: linear-gradient(to right,#fff,#94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 30px; max-width: 600px; margin-inline: auto; padding: 0 10px; }
+        .btn-hero { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: calc(100% - 40px); max-width: 300px; padding: 16px; border-radius: 12px; background: var(--primary); color: #000; font-weight: 800; font-size: 15px; box-shadow: 0 10px 25px -5px var(--primary-glow); transition: 0.3s; }
+        .btn-hero:hover { background: var(--primary-hover); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px 15px 60px; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 0 5px; }
+        .section-header h2 { font-size: 20px; font-weight: 800; color: var(--text); }
+        .section-header a { color: var(--muted); font-size: 13px; font-weight: 700; }
+        .grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+        @media (min-width: 768px) { .grid { grid-template-columns: repeat(3,1fr); gap: 20px; } }
+        @media (min-width: 1024px) { .grid { grid-template-columns: repeat(4,1fr); } }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: 0.3s; display: flex; flex-direction: column; }
+        .card:hover { border-color: rgba(255,255,255,0.3); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.6); }
+        .card-img-wrapper { height: 140px; background: #0a0a0a; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+        @media(min-width: 768px) { .card-img-wrapper { height: 180px; } }
+        .crop-wrapper { width: 100%; height: 100%; position: relative; overflow: hidden; }
+        .crop-wrapper img { position: absolute; width: 300%; height: 200%; object-fit: cover; opacity: 0.8; }
+        .crop-tl { top:0; left:0; } .crop-tm { top:0; left:-100%; } .crop-tr { top:0; left:-200%; }
+        .crop-bl { top:-100%; left:0; } .crop-bm { top:-100%; left:-100%; } .crop-br { top:-100%; left:-200%; }
+        .img-normal { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+        .img-empty { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px; color: #444; font-size: 11px; font-weight: 600; background: #0a0a0a; }
+        .badge-auto { position: absolute; top: 8px; left: 8px; z-index: 2; background: var(--primary); width: 24px; height: 24px; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 0 10px rgba(255,255,255,0.2); }
+        .card-content { padding: 12px; display: flex; flex-direction: column; flex: 1; }
+        .card-title { font-size: 12px; font-weight: 700; line-height: 1.3; margin-bottom: 10px; color: #e2e8f0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: 46px; }
+        @media(min-width: 768px) { .card-title { font-size: 14px; min-height: 54px; } }
+        .price-box { margin-top: auto; margin-bottom: 12px; }
+        .price-old { font-size: 11px; color: var(--muted); text-decoration: line-through; display: block; margin-bottom: 2px; }
+        .price-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .price-current { font-size: 18px; font-weight: 800; color: var(--text); }
+        @media(min-width: 768px) { .price-current { font-size: 22px; } }
+        .discount-badge { background: rgba(16,185,129,0.15); color: #34d399; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(16,185,129,0.3); }
+        .pix-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .pix-text { font-size: 11px; color: var(--muted); }
+        .pix-icons { display: flex; gap: 4px; }
+        .icon-box { background: rgba(255,255,255,0.05); border: 1px solid var(--border); width: 22px; height: 22px; border-radius: 4px; display: flex; justify-content: center; align-items: center; }
+        .icon-box svg { width: 12px; height: 12px; color: var(--primary); }
+        .btn-buy { width: 100%; padding: 10px; border-radius: 8px; background: var(--primary); color: #000; font-weight: 800; font-size: 13px; display: flex; justify-content: center; align-items: center; gap: 6px; }
+        .btn-buy:hover { background: var(--primary-hover); }
+        .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); z-index: 100; opacity: 0; pointer-events: none; transition: 0.3s; }
+        .cart-overlay.active { opacity: 1; pointer-events: all; }
+        .cart-drawer { position: fixed; top: 0; right: -100%; width: 100%; max-width: 380px; height: 100vh; background: var(--surface); z-index: 101; transition: 0.4s cubic-bezier(0.2,1,0.3,1); display: flex; flex-direction: column; border-left: 1px solid var(--border); }
+        .cart-drawer.active { right: 0; }
+        .cart-header { padding: 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .cart-items { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+        .cart-item { display: flex; gap: 12px; background: var(--bg); padding: 10px; border-radius: 10px; border: 1px solid var(--border); align-items: center; }
+        .cart-item img { width: 50px; height: 50px; border-radius: 6px; object-fit: cover; }
+        .cart-item-info { flex: 1; }
+        .cart-item-info h4 { font-size: 11px; margin-bottom: 4px; line-height: 1.2; }
+        .cart-item-info p { color: var(--text); font-weight: 700; font-size: 14px; }
+        .btn-remove { color: var(--danger); font-size: 11px; font-weight: 700; }
+        .cart-footer { padding: 20px; border-top: 1px solid var(--border); background: var(--surface); }
+        .cart-total { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 18px; font-weight: 800; }
+        .btn-checkout { width: 100%; background: var(--accent); color: #000; padding: 15px; border-radius: 10px; font-weight: 800; font-size: 15px; }
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.95); backdrop-filter: blur(8px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .modal.active { display: flex; }
+        .modal-content { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 25px; max-width: 350px; width: 100%; text-align: center; }
+        .qrcode { background: white; padding: 10px; border-radius: 12px; display: inline-block; margin: 15px 0; }
+        .qrcode img { width: 140px; height: 140px; }
+        .pix-key-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .pix-key-box span { font-family: monospace; font-size: 12px; color: var(--muted); }
+        .btn-copy { background: rgba(255,255,255,0.1); color: var(--text); padding: 5px 10px; border-radius: 4px; font-weight: 700; font-size: 11px; }
+        .btn-finish { width: 100%; background: var(--accent); color: #000; padding: 14px; border-radius: 10px; font-weight: 800; font-size: 15px; }
+        #admin { position: fixed; inset: 0; background: var(--bg); z-index: 300; display: none; overflow-y: auto; padding: 20px; }
+        #admin.active { display: block; }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; max-width: 1080px; margin-inline: auto; }
+        .admin-header h2 { font-size: 24px; }
+        .btn-logout { background: rgba(239,68,68,0.1); color: var(--danger); padding: 10px 20px; border-radius: 8px; font-weight: 800; font-size: 14px; border: 1px solid rgba(239,68,68,0.3); }
+        .admin-container { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; padding-bottom: 60px; }
+        .admin-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+        .admin-card h3 { margin-bottom: 18px; font-size: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px; color: var(--primary); font-weight: 800; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .form-control { width: 100%; background: var(--bg); border: 1px solid var(--border); padding: 12px; border-radius: 8px; color: white; font-family: inherit; font-size: 14px; }
+        .form-control:focus { border-color: var(--primary); outline: none; }
+        .btn-save { width: 100%; background: var(--primary); color: #000; padding: 14px; border-radius: 8px; font-weight: 800; margin-top: 12px; font-size: 15px; }
+        .btn-cancel { width: 100%; background: rgba(255,255,255,0.1); color: var(--text); padding: 14px; border-radius: 8px; font-weight: 800; margin-top: 10px; font-size: 14px; display: none; }
+        .list-products { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 18px; }
+        @media (min-width: 700px) { .list-products { grid-template-columns: repeat(2,1fr); } }
+        .list-item { display: flex; align-items: center; gap: 14px; background: var(--bg); padding: 14px; border-radius: 10px; border: 1px solid var(--border); }
+        .list-item:hover { border-color: rgba(255,255,255,0.25); }
+        .list-thumb { width: 70px; height: 70px; border-radius: 8px; overflow: hidden; background: #1a1a1a; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); }
+        .list-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .list-thumb .no-img { font-size: 9px; color: #555; text-align: center; padding: 4px; line-height: 1.2; }
+        .list-item-info { flex: 1; min-width: 0; }
+        .list-item-info h4 { font-size: 13px; margin-bottom: 4px; line-height: 1.3; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .list-item-info .cat-tag { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+        .list-item-info p { font-size: 14px; color: var(--accent); font-weight: 800; margin-top: 4px; }
+        .list-actions { display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
+        .list-actions button { padding: 7px 12px; border-radius: 6px; font-size: 11px; font-weight: 800; display: flex; align-items: center; gap: 5px; justify-content: center; min-width: 78px; }
+        .btn-photo { background: rgba(16,185,129,0.15); color: var(--accent); border: 1px solid rgba(16,185,129,0.3); }
+        .btn-edit { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid var(--border); }
+        .btn-del { background: rgba(239,68,68,0.1); color: var(--danger); border: 1px solid rgba(239,68,68,0.3); }
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: center; }
+        .stat-box { background: var(--bg); padding: 20px; border-radius: 10px; border: 1px solid var(--border); }
+        .stat-box h4 { font-size: 11px; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; }
+        .stat-box .number { font-size: 28px; font-weight: 800; color: var(--accent); }
+        #toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(120px); background: #1a1a1a; border: 1px solid var(--border); border-radius: 10px; padding: 14px 24px; font-weight: 700; font-size: 14px; z-index: 999; transition: 0.3s cubic-bezier(0.2,1,0.3,1); box-shadow: 0 10px 30px rgba(0,0,0,0.6); max-width: 90%; text-align: center; }
+        #toast.show { transform: translateX(-50%) translateY(0); }
+        #toast.success { border-color: rgba(16,185,129,0.5); color: #34d399; }
+        #toast.error { border-color: rgba(239,68,68,0.5); color: #f87171; }
+        #storage-warning { display: none; max-width: 1080px; margin: 0 auto 20px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.4); color: #fca5a5; padding: 14px 18px; border-radius: 10px; font-size: 13px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <button class="menu-btn" onclick="toggleMenu(true)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="logo-area" onclick="secretClick()">
+            <div class="logo-icon" id="store-logo">EC</div>
+            <span id="store-name">EQUIPE COMFORT</span>
+        </div>
+    </div>
+    <div class="header-right">
+        <button class="icon-btn" onclick="toggleCart(true)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+    </div>
+</header>
+
+<div class="menu-overlay" id="menu-overlay" onclick="toggleMenu(false)"></div>
+<div class="side-menu" id="side-menu">
+    <div class="menu-header" onclick="secretClick()">
+        <div class="logo-icon" id="store-logo-menu" style="width:30px;height:30px;font-size:14px;">EC</div>
+        <span style="font-weight:800;" id="store-name-menu">EQUIPE COMFORT</span>
+    </div>
+    <div class="menu-links">
+        <a href="#" class="menu-link active" onclick="toggleMenu(false)">Início</a>
+        <a href="#produtos" class="menu-link" onclick="toggleMenu(false)">Produtos</a>
+    </div>
+</div>
+
+<main>
+    <section class="hero">
+        <div class="hero-tags">
+            <span class="tag silver">Rápido</span>
+            <span class="tag green">Seguro</span>
+            <span class="tag">PIX</span>
+        </div>
+        <h1>Bem-vindo à <br><span id="hero-name">EQUIPE COMFORT</span></h1>
+        <p id="hero-desc">A nossa loja se destaca como a referência no mercado, oferecendo uma ampla variedade de produtos digitais com preços competitivos e qualidade incomparável.</p>
+        <button class="btn-hero" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Explorar Categorias</button>
+    </section>
+
+    <section class="container" id="produtos"><div class="section-header"><h2>Serviços 7</h2><a href="#">Ver todos ></a></div><div class="grid" id="grid"></div></section>
+    <section class="container" id="consultaveis" style="padding-top:0"><div class="section-header"><h2>Consultáveis</h2><a href="#">Ver todos ></a></div><div class="grid" id="grid-consultaveis"></div></section>
+    <section class="container" id="painels" style="padding-top:0"><div class="section-header"><h2>Painéis 🖥️</h2><a href="#">Ver todos ></a></div><div class="grid" id="grid-painels"></div></section>
+    <section class="container" id="editaveis" style="padding-top:0"><div class="section-header"><h2>Editáveis 🧙🏾‍♂️</h2><a href="#">Ver todos ></a></div><div class="grid" id="grid-editaveis"></div></section>
+    <section class="container" id="notafakes" style="padding-top:0"><div class="section-header"><h2>Nota Fakes 🚄</h2><a href="#">Ver todos ></a></div><div class="grid" id="grid-notafakes"></div></section>
+</main>
+
+<div class="cart-overlay" id="overlay" onclick="toggleCart(false)"></div>
+<div class="cart-drawer" id="drawer">
+    <div class="cart-header"><h3>Seu Carrinho</h3><button onclick="toggleCart(false)">✕</button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer" id="cart-footer" style="display:none;">
+        <div class="cart-total"><span>Total:</span><span id="cart-total" style="color:var(--accent);">R$ 0,00</span></div>
+        <button class="btn-checkout" onclick="openPix()">Pagar com PIX</button>
+    </div>
+</div>
+
+<div class="modal" id="pix-modal">
+    <div class="modal-content">
+        <h3 style="font-size:20px;font-weight:800;color:var(--primary);">Pagamento via PIX</h3>
+        <p style="color:var(--muted);font-size:13px;margin-top:5px;">Escaneie o QR Code</p>
+        <div class="qrcode"><img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=pix_comfort_store" alt="QR"></div>
+        <div class="pix-key-box"><span id="pix-key-text">contato@comfort.com</span><button class="btn-copy" onclick="copyPix()">Copiar</button></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:15px;font-weight:800;font-size:16px;"><span style="color:var(--muted);">Total:</span><span id="pix-total" style="color:var(--accent);">R$ 0,00</span></div>
+        <button class="btn-finish" onclick="finish()">Já Paguei</button>
+    </div>
+</div>
+
+<div id="admin">
+    <div class="admin-header">
+        <h2 style="color:var(--primary);">Painel Admin</h2>
+        <button class="btn-logout" onclick="logout()">Sair</button>
+    </div>
+    <div id="storage-warning"></div>
+    <div class="admin-container">
+        <div class="admin-card">
+            <h3>Estatísticas do Site (Ao Vivo)</h3>
+            <div class="stats-grid">
+                <div class="stat-box"><h4>Pessoas Online</h4><div class="number" id="online-count">0</div></div>
+                <div class="stat-box"><h4>Visitas Hoje</h4><div class="number" id="visits-count" style="color:var(--primary);">0</div></div>
+            </div>
+        </div>
+
+        <div class="admin-card">
+            <h3>Configurações da Loja</h3>
+            <div class="form-group"><label>Nome da Loja</label><input type="text" id="set-name" class="form-control"></div>
+            <div class="form-group"><label>Texto de Boas-Vindas (Hero)</label><textarea id="set-desc" class="form-control" rows="2"></textarea></div>
+            <div class="form-group"><label>Chave PIX</label><input type="text" id="set-pix" class="form-control"></div>
+            <button class="btn-save" onclick="saveSet()">Salvar Configurações</button>
+        </div>
+
+        <div class="admin-card">
+            <h3>Gerenciar Produtos</h3>
+            <form id="prod-form" onsubmit="saveProd(event)" style="background:var(--bg);padding:18px;border-radius:10px;border:1px solid var(--border);">
+                <input type="hidden" id="p-id">
+                <div class="form-group"><label>Nome do Produto</label><input type="text" id="p-title" class="form-control" required></div>
+                <div style="display:flex;gap:12px;">
+                    <div class="form-group" style="flex:1;"><label>Preço Atual (R$)</label><input type="number" step="0.01" id="p-price" class="form-control" required></div>
+                    <div class="form-group" style="flex:1;"><label>Preço Antigo (R$)</label><input type="number" step="0.01" id="p-old" class="form-control"></div>
+                </div>
+                <div class="form-group">
+                    <label>Categoria</label>
+                    <select id="p-category" class="form-control" required>
+                        <option value="Serviços 7">Serviços 7</option>
+                        <option value="Consultáveis">Consultáveis</option>
+                        <option value="Painéis">Painéis</option>
+                        <option value="Editáveis">Editáveis</option>
+                        <option value="Nota Fakes">Nota Fakes</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>URL da Imagem (opcional)</label><input type="text" id="p-image" class="form-control" placeholder="https://... ou deixe em branco"></div>
+                <button type="submit" class="btn-save" style="background:var(--accent);color:#000;">Salvar Produto</button>
+                <button type="button" id="btn-cancel-edit" class="btn-cancel" onclick="cancelEdit()">Cancelar Edição</button>
+                <button type="button" id="btn-remove-photo" class="btn-cancel" style="background:rgba(239,68,68,0.15);color:#f87171;display:none;" onclick="removePhotoFromForm()">Remover foto atual</button>
+            </form>
+            <div class="list-products" id="admin-list"></div>
+        </div>
+    </div>
+</div>
+
+<input type="file" id="photo-input" accept="image/*" style="display:none" onchange="handlePhoto(event)">
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ============================================================
+// TROQUE AS DUAS LINHAS ABAIXO PELAS SUAS DO SUPABASE
+// (Settings -> API no painel do Supabase)
+// ============================================================
+const SUPABASE_URL = 'https://SEU_PROJETO.supabase.co';
+const SUPABASE_KEY = 'SUA_ANON_KEY_AQUI';
+// ============================================================
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const BUCKET = 'produtos';
+
+const defaultProducts = [
+    { id: 1, category: "Serviços 7", title: "STANDARD 450,00 - 850,00", price: 55.00, oldPrice: 70.00, image: "img/grid.jpg" },
+    { id: 2, category: "Serviços 7", title: "CLASSIC 450,00 - 850,00", price: 50.00, oldPrice: 65.00, image: "img/grid.jpg" },
+    { id: 3, category: "Serviços 7", title: "GOLD 600,00 - 1.200,00", price: 80.00, oldPrice: 95.00, image: "img/gold.jpg" },
+    { id: 4, category: "Serviços 7", title: "NU GOLD 250,00 - 600,00", price: 45.00, oldPrice: 60.00, image: "img/nu_gold.jpg" },
+    { id: 5, category: "Serviços 7", title: "PLATINUM 850,00 - 1.200,00", price: 80.00, oldPrice: 100.00, image: "img/grid.jpg" },
+    { id: 6, category: "Serviços 7", title: "NU PLATINUM 850,00 - 1.500,00", price: 90.00, oldPrice: 120.00, image: "img/grid.jpg" },
+    { id: 7, category: "Serviços 7", title: "BLACK 1.500,00 - 3.000,00", price: 150.00, oldPrice: 180.00, image: "img/grid.jpg" },
+    { id: 8, category: "Serviços 7", title: "INFINITE 3.000,00 - 10.000,00", price: 180.00, oldPrice: 210.00, image: "img/grid.jpg" },
+    { id: 9, category: "Consultáveis", title: "BIN: 374769 | SALDO: 31.750,85$ | M", price: 285.00, oldPrice: 0, image: "" },
+    { id: 10, category: "Consultáveis", title: "BIN: 406655 | SALDO: 12.890,40$ | F", price: 220.00, oldPrice: 0, image: "" },
+    { id: 11, category: "Consultáveis", title: "BIN: 406669 | SALDO: 23.460,75$ | M", price: 275.00, oldPrice: 0, image: "" },
+    { id: 12, category: "Consultáveis", title: "BIN: 374769 | SALDO: 20.470,90$ | M", price: 230.00, oldPrice: 0, image: "" },
+    { id: 13, category: "Consultáveis", title: "BIN: 464127 | SALDO: 22.640,35$ | F", price: 230.00, oldPrice: 0, image: "" },
+    { id: 14, category: "Consultáveis", title: "BIN: 406655 | SALDO: 18.120,50 | F", price: 240.00, oldPrice: 0, image: "" },
+    { id: 15, category: "Consultáveis", title: "BIN: 374769 | SALDO: 32.480,65 | M", price: 295.00, oldPrice: 0, image: "" },
+    { id: 16, category: "Consultáveis", title: "BIN: 374769 | SALDO: 30.260,45$ | M", price: 280.00, oldPrice: 0, image: "" },
+    { id: 17, category: "Consultáveis", title: "BIN: 374769 | SALDO: 29.140,60 | M", price: 275.00, oldPrice: 0, image: "" },
+    { id: 18, category: "Painéis", title: "PAINEL EMPRÉSTIMO CLT", price: 43.33, oldPrice: 0, image: "" },
+    { id: 19, category: "Painéis", title: "PAINEL IPTV COMPLETO", price: 43.33, oldPrice: 0, image: "" },
+    { id: 20, category: "Painéis", title: "PAINEL DE EDITÁVEIS", price: 43.33, oldPrice: 0, image: "" },
+    { id: 21, category: "Painéis", title: "PAINEL DE COLHER LOGIN", price: 43.33, oldPrice: 0, image: "" },
+    { id: 22, category: "Painéis", title: "PAINEL DE PUXADAS", price: 43.33, oldPrice: 0, image: "" },
+    { id: 23, category: "Painéis", title: "PAINEL DE ÓBITO", price: 43.33, oldPrice: 0, image: "" },
+    { id: 24, category: "Painéis", title: "PAINEL DE COLOCAR DIVIDA", price: 43.33, oldPrice: 0, image: "" },
+    { id: 25, category: "Editáveis", title: "CNH DIGITAL (com QR Code e LOGIN APP)", price: 200.00, oldPrice: 0, image: "" },
+    { id: 26, category: "Editáveis", title: "CNH FÍSICA EM PDF (Documento para impressão)", price: 180.00, oldPrice: 0, image: "" },
+    { id: 27, category: "Editáveis", title: "CARTEIRA CFT (COM QR CODE Técnico Industrial)", price: 200.00, oldPrice: 0, image: "" },
+    { id: 28, category: "Editáveis", title: "CARTEIRA PCD (A.P.P.D.) (COM QR CODE)", price: 120.00, oldPrice: 0, image: "" },
+    { id: 29, category: "Editáveis", title: "CERTIDÃO DE ANTECEDENTES CRIMINAIS (Polícia Federal)", price: 130.00, oldPrice: 0, image: "" },
+    { id: 30, category: "Editáveis", title: "CERTIDÃO DE NASCIMENTO (COM QR CODE)", price: 170.00, oldPrice: 0, image: "" },
+    { id: 31, category: "Editáveis", title: "Certificado de Ensino Médio (COM QR CODE) (Universal)", price: 200.00, oldPrice: 0, image: "" },
+    { id: 32, category: "Editáveis", title: "DIPLOMA ANHANGUERA (COM QR CODE) (Superior)", price: 340.00, oldPrice: 0, image: "" },
+    { id: 33, category: "Editáveis", title: "Diploma SENAC (COM QR CODE)", price: 200.00, oldPrice: 0, image: "" },
+    { id: 34, category: "Editáveis", title: "RESERVISTA (COM QR CODE) (Certificado)", price: 150.00, oldPrice: 0, image: "" },
+    { id: 35, category: "Editáveis", title: "VAGA ESPECIAL (Credencial Estacionamento CONTRAN)", price: 120.00, oldPrice: 0, image: "" },
+    { id: 36, category: "Editáveis", title: "CARTEIRA CORRETOR DE IMÓVEIS (CRECI)", price: 250.00, oldPrice: 0, image: "" },
+    { id: 37, category: "Editáveis", title: "CARTEIRA CREF (Educação Física)", price: 250.00, oldPrice: 0, image: "" },
+    { id: 38, category: "Editáveis", title: "Carteira Funcional Bombeiro Civil", price: 250.00, oldPrice: 0, image: "" },
+    { id: 39, category: "Editáveis", title: "CARTEIRA OAB (Identidade de Advogado)", price: 250.00, oldPrice: 0, image: "" },
+    { id: 40, category: "Editáveis", title: "Carteirinha de Estudante (Anhanguera)", price: 250.00, oldPrice: 0, image: "" },
+    { id: 41, category: "Editáveis", title: "CERTIDÃO DE CASAMENTO", price: 175.00, oldPrice: 0, image: "" },
+    { id: 42, category: "Editáveis", title: "CERTIDÃO DE ÓBITO", price: 175.00, oldPrice: 0, image: "" },
+    { id: 43, category: "Editáveis", title: "Certificado SENAI (EAD)", price: 200.00, oldPrice: 0, image: "" },
+    { id: 44, category: "Editáveis", title: "COMPROVANTE DE RESIDÊNCIA TIM", price: 120.00, oldPrice: 0, image: "" },
+    { id: 45, category: "Editáveis", title: "COMPROVANTE NEXT (Pix)", price: 100.00, oldPrice: 0, image: "" },
+    { id: 46, category: "Editáveis", title: "COMPROVANTE PICPAY (Pix)", price: 110.00, oldPrice: 0, image: "" },
+    { id: 47, category: "Editáveis", title: "Declaração de Comparecimento (SUS)", price: 100.00, oldPrice: 0, image: "" },
+    { id: 48, category: "Editáveis", title: "Diploma UNINTER (COM QR CODE NOVO)", price: 400.00, oldPrice: 0, image: "" },
+    { id: 49, category: "Editáveis", title: "Diploma UNINTER (SEM QR CODE)", price: 400.00, oldPrice: 0, image: "" },
+    { id: 50, category: "Editáveis", title: "EXAME DE GRAVIDEZ (Clínica Bio Mais)", price: 150.00, oldPrice: 0, image: "" },
+    { id: 51, category: "Editáveis", title: "EXAME TOXICOLÓGICO (Psychemedics)", price: 175.00, oldPrice: 0, image: "" },
+    { id: 52, category: "Editáveis", title: "Hapvida Atestado Digital", price: 100.00, oldPrice: 0, image: "" },
+    { id: 53, category: "Editáveis", title: "HISTÓRICO ACADÊMICO UNINTER", price: 300.00, oldPrice: 0, image: "" },
+    { id: 54, category: "Editáveis", title: "Histórico Escolar (Detalhado Universal)", price: 200.00, oldPrice: 0, image: "" },
+    { id: 55, category: "Editáveis", title: "Holerite (Recibo de Salário)", price: 100.00, oldPrice: 0, image: "" },
+    { id: 56, category: "Editáveis", title: "LAUDO MÉDICO (GRANATO RJ)", price: 130.00, oldPrice: 0, image: "" },
+    { id: 57, category: "Editáveis", title: "LAUDO UNIMED (COM QR CODE UNIVERSAL)", price: 130.00, oldPrice: 0, image: "" },
+    { id: 58, category: "Editáveis", title: "LAUDO UPA 24H (COM QR CODE UNIVERSAL)", price: 130.00, oldPrice: 0, image: "" },
+    { id: 59, category: "Editáveis", title: "PRONTUÁRIO CNH (Físico)", price: 150.00, oldPrice: 0, image: "" },
+    { id: 60, category: "Editáveis", title: "RECEITA (DR CONSULTA RJ)", price: 130.00, oldPrice: 0, image: "" },
+    { id: 61, category: "Editáveis", title: "RECEITAS UNIMED (Receitas Brancas)", price: 130.00, oldPrice: 0, image: "" },
+    { id: 62, category: "Editáveis", title: "RG DIGITAL (COM QR CODE E APP ATUALIZADO)", price: 230.00, oldPrice: 0, image: "" },
+    { id: 63, category: "Editáveis", title: "TITULO DE ELEITOR (QR INFUNCIONAL)", price: 120.00, oldPrice: 0, image: "" },
+    { id: 64, category: "Editáveis", title: "Toxicológico (LABET)", price: 175.00, oldPrice: 0, image: "" },
+    { id: 65, category: "Editáveis", title: "Toxicológico (SODRÉ Profissional CNH)", price: 175.00, oldPrice: 0, image: "" },
+    { id: 66, category: "Editáveis", title: "UNIMED ATESTADOS (COM QR CODE UNIVERSAL)", price: 100.00, oldPrice: 0, image: "" },
+    { id: 67, category: "Editáveis", title: "UPA24H ATESTADO (COM QR CODE UNIVERSAL)", price: 100.00, oldPrice: 0, image: "" },
+    { id: 68, category: "Nota Fakes", title: "TREM-BALA 1 MIL (Teste UV, Caneta, Marca D'água)", price: 150.00, oldPrice: 0, image: "" },
+    { id: 69, category: "Nota Fakes", title: "TREM-BALA 2 MIL (Teste UV, Caneta, Marca D'água)", price: 300.00, oldPrice: 0, image: "" },
+    { id: 70, category: "Nota Fakes", title: "TREM-BALA 3 MIL (Teste UV, Caneta, Marca D'água)", price: 450.00, oldPrice: 0, image: "" },
+    { id: 71, category: "Nota Fakes", title: "TREM-BALA 4 MIL (Teste UV, Caneta, Marca D'água)", price: 600.00, oldPrice: 0, image: "" }
+];
+
+const defaultSettings = {
+    name: "EQUIPE COMFORT",
+    desc: "A nossa loja se destaca como a referência no mercado, oferecendo uma ampla variedade de produtos digitais com preços competitivos e qualidade incomparável.",
+    pix: "contato@comfort.com"
+};
+
+let prods = [];
+let sets = { ...defaultSettings };
+let cart = [];
+let statsInterval = null;
+let photoTargetId = null;
+let secretCount = 0;
+let secretTimer = null;
+
+const money = (n) => Number(n || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+function toast(msg, type = 'success') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'show ' + type;
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { t.className = ''; }, 3000);
+}
+
+function readOldIDB(key) {
+    return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) { reject(new Error('no idb')); return; }
+        let req;
+        try { req = indexedDB.open('comfort_db', 1); } catch(e) { reject(e); return; }
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+            const d = req.result;
+            if (!d.objectStoreNames.contains('kv')) { d.close(); reject(new Error('no kv')); return; }
+            try {
+                const tx = d.transaction('kv', 'readonly');
+                const r = tx.objectStore('kv').get(key);
+                r.onsuccess = () => { d.close(); resolve(r.result); };
+                r.onerror = () => { d.close(); reject(r.error); };
+            } catch(e) { d.close(); reject(e); }
+        };
+    });
+}
+
+async function migrateOldData() {
+    let oldProds = null;
+    try { oldProds = JSON.parse(localStorage.getItem('cf_products_v4') || 'null'); } catch(e) {}
+    if (!Array.isArray(oldProds) || oldProds.length === 0) {
+        try { oldProds = await readOldIDB('products'); } catch(e) {}
+    }
+    if (!Array.isArray(oldProds) || oldProds.length === 0) return false;
+
+    let oldSets = null;
+    try { oldSets = await readOldIDB('settings'); } catch(e) {}
+    if (!oldSets) {
+        try { oldSets = JSON.parse(localStorage.getItem('cf_settings') || 'null'); } catch(e) {}
+    }
+
+    let oldImgDataUrls = {};
+    try { oldImgDataUrls = JSON.parse(localStorage.getItem('cf_images_v4') || '{}'); } catch(e) {}
+
+    toast('Migrando produtos para a nuvem...');
+
+    const newProds = [];
+    for (const p of oldProds) {
+        const item = {
+            id: p.id,
+            category: p.category || 'Serviços 7',
+            title: p.title || 'Sem título',
+            price: Number(p.price || 0),
+            oldPrice: Number(p.oldPrice || 0),
+            image: p.image || ''
+        };
+        let blob = null;
+        const dataUrl = oldImgDataUrls[String(p.id)];
+        if (typeof dataUrl === 'string' && dataUrl.startsWith('data:')) {
+            try { const res = await fetch(dataUrl); blob = await res.blob(); } catch(e) {}
+        }
+        if (!blob) {
+            try {
+                const b = await readOldIDB('img_' + p.id);
+                if (b instanceof Blob && b.size > 0) blob = b;
+            } catch(e) {}
+        }
+        if (blob) {
+            try {
+                const path = `prod_${p.id}_${Date.now()}.jpg`;
+                const { error } = await sb.storage.from(BUCKET).upload(path, blob, { contentType: 'image/jpeg', upsert: true });
+                if (!error) {
+                    const { data: pub } = sb.storage.from(BUCKET).getPublicUrl(path);
+                    item.image = pub.publicUrl;
+                }
+            } catch(e) {}
+        }
+        newProds.push(item);
+    }
+
+    prods = newProds;
+    const ok = await saveProducts();
+    if (!ok) return false;
+
+    if (oldSets) {
+        sets = {
+            name: oldSets.name || defaultSettings.name,
+            desc: oldSets.desc || defaultSettings.desc,
+            pix: oldSets.pix || defaultSettings.pix
+        };
+    }
+    await saveSettings();
+
+    try {
+        localStorage.removeItem('cf_products_v4');
+        localStorage.removeItem('cf_images_v4');
+        localStorage.removeItem('cf_settings');
+        localStorage.removeItem('cf_products_v3');
+    } catch(e) {}
+
+    toast('Produtos migrados pra nuvem!');
+    return true;
+}
+
+async function loadAll() {
+    try {
+        let hasOld = false;
+        try { if (localStorage.getItem('cf_products_v4')) hasOld = true; } catch(e) {}
+        if (!hasOld) {
+            try {
+                const oldP = await readOldIDB('products');
+                if (Array.isArray(oldP) && oldP.length > 0) hasOld = true;
+            } catch(e) {}
+        }
+        if (hasOld) {
+            const ok = await migrateOldData();
+            if (ok) return;
+        }
+
+        const { data: dbProds, error: e1 } = await sb.from('products').select('*').order('id', { ascending: true });
+        if (e1) throw e1;
+
+        if (dbProds && dbProds.length > 0) {
+            prods = dbProds.map(x => ({
+                id: x.id,
+                category: x.category,
+                title: x.title,
+                price: Number(x.price),
+                oldPrice: Number(x.old_price || 0),
+                image: x.image_url || ''
+            }));
+        } else {
+            prods = defaultProducts.map(p => ({ ...p }));
+            await saveProducts();
+        }
+
+        const { data: dbSet, error: e2 } = await sb.from('settings').select('*').eq('id', 1).maybeSingle();
+        if (e2) throw e2;
+        if (dbSet) {
+            sets = {
+                name: dbSet.name || defaultSettings.name,
+                desc: dbSet.desc_text || defaultSettings.desc,
+                pix: dbSet.pix || defaultSettings.pix
+            };
+        } else {
+            sets = { ...defaultSettings };
+            await saveSettings();
+        }
+    } catch (e) {
+        console.error('Erro ao carregar:', e);
+        toast('Erro ao carregar: ' + (e.message || e), 'error');
+        prods = defaultProducts.map(p => ({ ...p }));
+        sets = { ...defaultSettings };
+    }
+}
+
+async function saveProducts() {
+    try {
+        const rows = prods.map(p => ({
+            id: p.id,
+            category: p.category,
+            title: p.title,
+            price: p.price,
+            old_price: p.oldPrice || 0,
+            image_url: p.image || ''
+        }));
+        const { error } = await sb.from('products').upsert(rows);
+        if (error) throw error;
+        return true;
+    } catch (e) {
+        console.error('saveProducts:', e);
+        toast('Erro ao salvar: ' + (e.message || e), 'error');
+        return false;
+    }
+}
+
+async function saveSettings() {
+    try {
+        const { error } = await sb.from('settings').upsert({
+            id: 1,
+            name: sets.name,
+            desc_text: sets.desc,
+            pix: sets.pix
+        });
+        if (error) throw error;
+        return true;
+    } catch (e) {
+        console.error('saveSettings:', e);
+        toast('Erro ao salvar config: ' + (e.message || e), 'error');
+        return false;
+    }
+}
+
+function getImgSrc(p) { return p.image || ''; }
+
+function isDefaultGrid(p) {
+    return p.image && String(p.image).includes('grid.jpg');
+}
+
+function createCard(p) {
+    const disc = p.oldPrice > 0 ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
+    const src = getImgSrc(p);
+    let imgHtml = '';
+    const fallback = `this.parentElement.innerHTML='<div class=&quot;img-empty&quot;>sem foto</div>'`;
+    if (isDefaultGrid(p) && [1,2,5,6,7,8].includes(p.id)) {
+        const crop = {1:'tl',2:'tm',5:'bl',6:'tr',7:'bm',8:'br'}[p.id];
+        imgHtml = `<div class="crop-wrapper"><img src="${src}" class="crop-${crop}" onerror="${fallback}"></div>`;
+    } else if (src) {
+        imgHtml = `<img src="${src}" class="img-normal" onerror="${fallback}">`;
+    } else {
+        imgHtml = `<div class="img-empty">sem foto</div>`;
+    }
+
+    return `
+        <div class="card">
+            <div class="card-img-wrapper">
+                ${imgHtml}
+                <div class="badge-auto"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div>
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">${p.title}</h3>
+                <div class="price-box">
+                    ${p.oldPrice > 0 ? `<span class="price-old">${money(p.oldPrice)}</span>` : ''}
+                    <div class="price-row">
+                        <span class="price-current">${money(p.price)}</span>
+                        ${disc > 0 ? `<span class="discount-badge">-${disc}%</span>` : ''}
+                    </div>
+                </div>
+                <div class="pix-info">
+                    <span class="pix-text">À vista no PIX</span>
+                    <div class="pix-icons">
+                        <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 12l10 10 10-10L12 2z"></path></svg></div>
+                        <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div>
+                    </div>
+                </div>
+                <button class="btn-buy" onclick="add(${p.id})">Comprar</button>
+            </div>
+        </div>
+    `;
+}
+
+function render() {
+    const g = {
+        "Serviços 7": document.getElementById('grid'),
+        "Consultáveis": document.getElementById('grid-consultaveis'),
+        "Painéis": document.getElementById('grid-painels'),
+        "Editáveis": document.getElementById('grid-editaveis'),
+        "Nota Fakes": document.getElementById('grid-notafakes')
+    };
+    Object.values(g).forEach(el => { if (el) el.innerHTML = ''; });
+    prods.forEach(p => {
+        const el = g[p.category] || g["Serviços 7"];
+        if (el) el.innerHTML += createCard(p);
+    });
+}
+
+function startStats() {
+    if (statsInterval) clearInterval(statsInterval);
+    const upd = () => {
+        const on = document.getElementById('online-count');
+        const vs = document.getElementById('visits-count');
+        if (on) on.innerText = Math.floor(Math.random() * 15) + 5;
+        if (vs) vs.innerText = Math.floor(Math.random() * 300) + 1200;
+    };
+    upd();
+    statsInterval = setInterval(upd, 4000);
+}
+
+function toggleMenu(show) {
+    document.getElementById('menu-overlay').classList.toggle('active', show);
+    document.getElementById('side-menu').classList.toggle('active', show);
+}
+
+function toggleCart(show) {
+    document.getElementById('overlay').classList.toggle('active', show);
+    document.getElementById('drawer').classList.toggle('active', show);
+}
+
+function add(id) {
+    const item = prods.find(p => p.id === id);
+    if (item) { cart.push(item); updateCart(); toggleCart(true); }
+}
+
+function remove(idx) { cart.splice(idx, 1); updateCart(); }
+
+function updateCart() {
+    const div = document.getElementById('cart-items');
+    const foot = document.getElementById('cart-footer');
+    const badge = document.getElementById('cart-badge');
+    badge.innerText = cart.length;
+    badge.style.display = cart.length > 0 ? 'flex' : 'none';
+    if (cart.length === 0) {
+        div.innerHTML = '<p style="text-align:center;color:var(--muted);margin-top:50px;font-size:13px;">Seu carrinho está vazio.</p>';
+        foot.style.display = 'none';
+        return;
+    }
+    div.innerHTML = '';
+    let total = 0;
+    cart.forEach((c, i) => {
+        total += Number(c.price);
+        const src = getImgSrc(c);
+        div.innerHTML += `
+            <div class="cart-item">
+                ${src ? `<img src="${src}" alt="">` : `<div style="width:50px;height:50px;background:#1a1a1a;border-radius:6px"></div>`}
+                <div class="cart-item-info"><h4>${c.title}</h4><p>${money(c.price)}</p></div>
+                <button class="btn-remove" onclick="remove(${i})">Excluir</button>
+            </div>
+        `;
+    });
+    document.getElementById('cart-total').innerText = money(total);
+    document.getElementById('pix-total').innerText = money(total);
+    foot.style.display = 'block';
+}
+
+function openPix() { document.getElementById('pix-modal').classList.add('active'); }
+function copyPix() { navigator.clipboard.writeText(sets.pix); toast('Chave PIX copiada!'); }
+function finish() { toast('Pagamento confirmado!'); cart = []; updateCart(); document.getElementById('pix-modal').classList.remove('active'); toggleCart(false); }
+
+function secretClick() {
+    secretCount++;
+    clearTimeout(secretTimer);
+    secretTimer = setTimeout(() => { secretCount = 0; }, 2500);
+    if (secretCount >= 5) {
+        secretCount = 0;
+        clearTimeout(secretTimer);
+        promptAdmin();
+    }
+}
+
+function promptAdmin() {
+    toggleMenu(false);
+    const p = prompt("Digite a senha:");
+    if (p === "6K" || p === "6k") {
+        document.getElementById('admin').classList.add('active');
+        loadAdmin();
+        startStats();
+    } else if (p !== null) {
+        alert("Senha incorreta.");
+    }
+}
+
+function logout() {
+    document.getElementById('admin').classList.remove('active');
+    if (statsInterval) clearInterval(statsInterval);
+}
+
+function loadAdmin() {
+    document.getElementById('set-name').value = sets.name;
+    document.getElementById('set-desc').value = sets.desc;
+    document.getElementById('set-pix').value = sets.pix;
+    const list = document.getElementById('admin-list');
+    list.innerHTML = '';
+    prods.forEach(p => {
+        const src = getImgSrc(p);
+        const thumb = src
+            ? `<img src="${src}" alt="" onerror="this.parentElement.innerHTML='<div class=&quot;no-img&quot;>sem foto</div>'">`
+            : `<div class="no-img">sem foto</div>`;
+        list.innerHTML += `
+            <div class="list-item">
+                <div class="list-thumb">${thumb}</div>
+                <div class="list-item-info">
+                    <div class="cat-tag">${p.category}</div>
+                    <h4>${p.title}</h4>
+                    <p>${money(p.price)}</p>
+                </div>
+                <div class="list-actions">
+                    <button class="btn-photo" onclick="pickPhoto(${p.id})">Foto</button>
+                    <button class="btn-edit" onclick="edit(${p.id})">Editar</button>
+                    <button class="btn-del" onclick="del(${p.id})">Excluir</button>
+                </div>
+            </div>
+        `;
+    });
+}
+
+function pickPhoto(id) {
+    photoTargetId = id;
+    const inp = document.getElementById('photo-input');
+    inp.value = '';
+    inp.click();
+}
+
+function loadImageFromFile(file) {
+    return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Formato não suportado')); };
+        img.src = url;
+    });
+}
+
+async function compressFileToBlob(file, maxW = 640, quality = 0.72) {
+    const img = await loadImageFromFile(file);
+    const nw = img.naturalWidth || img.width;
+    const nh = img.naturalHeight || img.height;
+    const scale = Math.min(1, maxW / nw);
+    const w = Math.max(1, Math.round(nw * scale));
+    const h = Math.max(1, Math.round(nh * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#0a0a0a';
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+    return await new Promise((resolve, reject) => {
+        canvas.toBlob(b => b ? resolve(b) : reject(new Error('Falha ao comprimir')), 'image/jpeg', quality);
+    });
+}
+
+function extractStoragePath(url) {
+    if (!url) return null;
+    const marker = '/storage/v1/object/public/' + BUCKET + '/';
+    const idx = url.indexOf(marker);
+    if (idx === -1) return null;
+    return decodeURIComponent(url.substring(idx + marker.length));
+}
+
+async function handlePhoto(e) {
+    const file = e.target.files && e.target.files[0];
+    const id = photoTargetId;
+    photoTargetId = null;
+    if (!file || !id) return;
+    try {
+        toast('Enviando foto...');
+        const blob = await compressFileToBlob(file);
+        const path = `prod_${id}_${Date.now()}.jpg`;
+
+        const { error: upErr } = await sb.storage.from(BUCKET).upload(path, blob, {
+            contentType: 'image/jpeg',
+            upsert: true
+        });
+        if (upErr) throw upErr;
+
+        const { data: pub } = sb.storage.from(BUCKET).getPublicUrl(path);
+        const publicUrl = pub.publicUrl;
+
+        const prod = prods.find(p => p.id === id);
+        if (!prod) throw new Error('Produto não encontrado');
+
+        const oldPath = extractStoragePath(prod.image);
+        prod.image = publicUrl;
+        await saveProducts();
+
+        if (oldPath && oldPath !== path) {
+            try { await sb.storage.from(BUCKET).remove([oldPath]); } catch(_) {}
+        }
+
+        render();
+        loadAdmin();
+        toast('Foto publicada! (' + Math.round(blob.size / 1024) + ' KB)');
+    } catch (err) {
+        console.error(err);
+        toast('Erro: ' + (err.message || 'falha ao enviar'), 'error');
+    }
+}
+
+async function removePhotoInternal(id) {
+    const prod = prods.find(p => p.id === id);
+    if (!prod) return;
+    const oldPath = extractStoragePath(prod.image);
+    prod.image = '';
+    if (oldPath) {
+        try { await sb.storage.from(BUCKET).remove([oldPath]); } catch(_) {}
+    }
+}
+
+async function removePhoto(id) {
+    await removePhotoInternal(id);
+    await saveProducts();
+    render();
+    loadAdmin();
+    toast('Foto removida');
+}
+
+function removePhotoFromForm() {
+    const id = parseInt(document.getElementById('p-id').value, 10);
+    if (!id) return;
+    removePhoto(id);
+    document.getElementById('btn-remove-photo').style.display = 'none';
+    document.getElementById('p-image').value = '';
+}
+
+async function saveSet() {
+    sets.name = document.getElementById('set-name').value.trim() || sets.name;
+    sets.desc = document.getElementById('set-desc').value.trim();
+    sets.pix = document.getElementById('set-pix').value.trim();
+    const ok = await saveSettings();
+    if (ok) {
+        applySettings();
+        toast('Configurações salvas!');
+    }
+}
+
+async function saveProd(e) {
+    e.preventDefault();
+    const id = document.getElementById('p-id').value;
+    const t = document.getElementById('p-title').value.trim();
+    const p = parseFloat(document.getElementById('p-price').value);
+    const op = parseFloat(document.getElementById('p-old').value) || 0;
+    const cat = document.getElementById('p-category').value;
+    const im = document.getElementById('p-image').value.trim();
+
+    if (!t || isNaN(p)) { toast('Preencha nome e preço', 'error'); return; }
+
+    if (id) {
+        const i = prods.findIndex(x => x.id == id);
+        if (i >= 0) {
+            const oldPath = extractStoragePath(prods[i].image);
+            prods[i] = { ...prods[i], category: cat, title: t, price: p, oldPrice: op };
+            if (im && im !== prods[i].image) {
+                prods[i].image = im;
+                if (oldPath) {
+                    try { await sb.storage.from(BUCKET).remove([oldPath]); } catch(_) {}
+                }
+            }
+        }
+    } else {
+        prods.unshift({ id: Date.now(), category: cat, title: t, price: p, oldPrice: op, image: im });
+    }
+
+    const ok = await saveProducts();
+    if (!ok) return;
+
+    render();
+    loadAdmin();
+    cancelEdit();
+    toast('Produto salvo com sucesso!');
+}
+
+function cancelEdit() {
+    document.getElementById('p-id').value = '';
+    document.getElementById('prod-form').reset();
+    document.getElementById('btn-cancel-edit').style.display = 'none';
+    document.getElementById('btn-remove-photo').style.display = 'none';
+}
+
+async function del(id) {
+    if (!confirm('Excluir este produto?\n\nSim ou Não?')) return;
+    const prod = prods.find(x => x.id === id);
+    const oldPath = prod ? extractStoragePath(prod.image) : null;
+    prods = prods.filter(x => x.id !== id);
+    const ok = await saveProducts();
+    if (!ok) return;
+    if (oldPath) {
+        try { await sb.storage.from(BUCKET).remove([oldPath]); } catch(_) {}
+    }
+    render();
+    loadAdmin();
+    toast('Produto excluído');
+}
+
+function edit(id) {
+    const x = prods.find(p => p.id === id);
+    if (!x) return;
+    document.getElementById('p-id').value = x.id;
+    document.getElementById('p-title').value = x.title;
+    document.getElementById('p-price').value = x.price;
+    document.getElementById('p-old').value = x.oldPrice;
+    document.getElementById('p-category').value = x.category;
+    document.getElementById('p-image').value = x.image || '';
+    document.getElementById('btn-cancel-edit').style.display = 'block';
+    document.getElementById('btn-remove-photo').style.display = x.image ? 'block' : 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function applySettings() {
+    document.getElementById('store-name').innerText = sets.name;
+    document.getElementById('store-name-menu').innerText = sets.name;
+    document.getElementById('hero-name').innerText = sets.name;
+    document.getElementById('store-logo').innerText = sets.name.substring(0, 2).toUpperCase();
+    document.getElementById('store-logo-menu').innerText = sets.name.substring(0, 2).toUpperCase();
+    document.getElementById('hero-desc').innerText = sets.desc;
+    document.getElementById('pix-key-text').innerText = sets.pix;
+}
+
+async function init() {
+    await loadAll();
+    applySettings();
+    render();
+    if (window.location.hash === '#admin') promptAdmin();
+}
+
+init();
+</script>
+</body>
+</html>
